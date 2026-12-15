@@ -10,7 +10,8 @@
 </head>
 <body>
   <div class="site-bg" style="background-image: url('images/site_background.jpg');"></div>
-  <div class="thread-overlay"></div>
+  <div class="lace-overlay"></div>
+  <div class="lace-grid"></div>
   <div id="threads"></div>
   <canvas id="weave-canvas" class="thread-canvas"></canvas>
   <nav class="nav scrolled">
@@ -56,27 +57,27 @@
         <div class="thread-card featured">
           <h3>第一銘糸『虚空絶糸《ヴォイド》』</h3>
           <p>最高純度ミスリル製。細さを極限までゼロに近づけた肉眼では完全不可視の極細単繊維。触れた物質を抵抗ゼロで音もなく断ち切り、魔力の流れや魔法術式そのものを物理的に切り裂く。扱いを誤れば術者自身を切り刻む狂気の代物で、マキナですら「金庫に封印すべき」と唸る。応用：虚空の織網、術式裁断。</p>
-          <img src="images/void_threads.jpg" alt="ヴォイド" style="width:100%;border-radius:8px;margin-top:12px;">
+          <img src="images/void_threads.jpg" alt="ヴォイド" style="width:100%;border-radius:10px;margin-top:14px;border:1px solid var(--border);">
         </div>
         <div class="thread-card">
           <h3>第二銘糸『天網粘糸《アラクネ》』</h3>
           <p>ダンジョン産蜘蛛型魔物の糸をマキナが極限精錬。顕微鏡レベルの微細な粘着毛がびっしり。魔力量で「ツルツル」と「絶対粘着」を瞬時に切り替え、驚異的な伸縮性。立体機動や広範囲粘着網の主力。リゼッタとマキナの縁の原点となった一本。</p>
-          <img src="images/arachne_web.jpg" alt="アラクネ" style="width:100%;border-radius:8px;margin-top:12px;">
+          <img src="images/arachne_web.jpg" alt="アラクネ" style="width:100%;border-radius:10px;margin-top:14px;border:1px solid var(--border);">
         </div>
         <div class="thread-card">
           <h3>第三銘糸『星彩紡糸《アストラ》』</h3>
           <p>精霊銀製の精密プリズム断面結晶組紐。氷属性に極めて強い共鳴性を持ち、魔力ロスゼロ・出力倍増。最大の特異能力は属性変換。氷から炎・雷・風・光へとシームレスに変換。リゼッタが最も好んで振るう美意識の極致。</p>
-          <img src="images/astra_prism.jpg" alt="アストラ" style="width:100%;border-radius:8px;margin-top:12px;">
+          <img src="images/astra_prism.jpg" alt="アストラ" style="width:100%;border-radius:10px;margin-top:14px;border:1px solid var(--border);">
         </div>
         <div class="thread-card">
           <h3>第四銘糸『紅薔薇棘《ローズ》』</h3>
           <p>魔薔薇の繊維と緋緋色金のハイブリッド。深紅に艶めく逆棘の蔓。棘が鋼鉄の甲冑すら貫通して食い込み、魔力を吸い上げたり直接術式を注入可能。長期戦での継戦能力を支える。応用：深紅の荊棘。</p>
-          <img src="images/rose_thorns.jpg" alt="ローズ" style="width:100%;border-radius:8px;margin-top:12px;">
+          <img src="images/rose_thorns.jpg" alt="ローズ" style="width:100%;border-radius:10px;margin-top:14px;border:1px solid var(--border);">
         </div>
         <div class="thread-card">
           <h3>第五銘糸『金剛聖帯《イージス》』</h3>
           <p>オリハルコン製の平打ちリボン。見た目とは裏腹に超重量級だが、リゼッタは精密な魔力操作で羽毛のように優雅に舞わせる。表面積が広いため超大規模魔術式を直接織り込める。白亜のレース防壁で大魔法を受け止め、攻撃時は戦艦砲撃級の質量打撃を叩き込む。</p>
-          <img src="images/aegis_ribbon.jpg" alt="イージス" style="width:100%;border-radius:8px;margin-top:12px;">
+          <img src="images/aegis_ribbon.jpg" alt="イージス" style="width:100%;border-radius:10px;margin-top:14px;border:1px solid var(--border);">
         </div>
       </div>
     </div>
@@ -85,7 +86,7 @@
   <section class="section">
     <div class="container">
       <h2 class="section-title">サブ糸（試作品・特化枠）</h2>
-      <p style="text-align:center;color:var(--muted);margin-bottom:32px;">マキナが五銘糸を目指す過程で生まれた「失敗作」を、リゼッタの美意識と発想力が見出し一軍に昇華させたものたち。</p>
+      <p style="text-align:center;color:var(--muted);margin-bottom:36px;max-width:720px;margin-left:auto;margin-right:auto;">マキナが五銘糸を目指す過程で生まれた「失敗作」を、リゼッタの美意識と発想力が見出し一軍に昇華させたものたち。</p>
       <div class="thread-grid">
         <div class="thread-card">
           <h3>極光幻糸《オーロラ》</h3>
@@ -110,7 +111,7 @@
         <div class="detail-text">
           <h3>身代わり腕輪とお守り</h3>
           <p>王都を旅立つ際、スラムの子どもたちを守るため愛用のボロ麻紐を切り分けて加工。見た目は薄汚れたミサンガだが、極小の繊維の中に規格外技術が超高密度で編み込まれている。</p>
-          <ul>
+          <ul style="margin:16px 0;padding-left:20px;color:var(--muted);">
             <li>無条件の絶対身代わり（1回分の完全防御＆ダメージ肩代わり）</li>
             <li>超省エネ・条件式トリガー（致死級の脅威を検知した瞬間のみ起動、数年単位で魔力温存）</li>
             <li>長距離同調アラート（発動直後にリゼッタの手元へ警報）</li>
