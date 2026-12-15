@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>糸術 | 糸紡ぎのリゼッタ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="site-bg" style="background-image: url('images/site_background.jpg');"></div>
+  <div class="thread-overlay"></div>
+  <div id="threads"></div>
+  <canvas id="weave-canvas" class="thread-canvas"></canvas>
+  <nav class="nav scrolled">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">糸紡ぎのリゼッタ</a>
+      <div class="nav-links">
+        <a href="index.html">物語</a>
+        <a href="world.html">世界</a>
+        <a href="threads.html">糸術</a>
+        <a href="characters.html">人物</a>
+        <a href="journey.html">旅路</a>
+        <a href="aesthetics.html">美意識</a>
+      </div>
+      <a href="#" class="nav-cta">読む</a>
+    </div>
+  </nav>
+  <header class="page-header" style="background-image: url('images/loom_weaving.jpg');">
+    <div class="page-header-content">
+      <h1>五銘糸とサブ糸</h1>
+      <p>マキナがリゼッタのためだけに鍛えた最高傑作と、試行錯誤の結晶</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">独自魔術理論</h2>
+      <div class="detail-grid">
+        <div class="detail-text">
+          <h2>繊細浸透《フィラメント・ウィーブ》</h2>
+          <p>通常の魔術師は杖を媒介に詠唱するか、空中に魔力で術式を描く。しかし空間に直接描く術式は大雑把になりやすく、魔力の拡散や発動ラグが生じるのが常識。また、極細の物理媒体に高濃度の魔力を流すと焼き切れるか硬直して柔軟性を失うため、「糸を主武装にする魔術師」は実用性ゼロの異端とされてきた。</p>
+          <p>リゼッタはスラムでボロ麻紐一本に魔力を注ぎ続けた結果、「繊維一本一本の隙間に魔力を極限まで均一に浸透させ、高出力の魔力を流したまま絹のようなしなやかさを維持する」規格外の制御技術を独学で極めた。物理的な糸をガイドラインとして空間に幾何学模様やレース編みのような完璧な魔術式を織り上げるため、魔力ロスはほぼゼロ、発動速度は常識外れ、かつ見た目が息を呑むほど美しい。</p>
+          <p>手元に物理的な糸がない場合の切り札として純粋な魔力だけで糸を編む『純魔力糸《マナ・スレッド》』も使用可能だが、魔力消費が激しく美意識的にも「少し粗い」と感じるため、基本的にはマキナの糸を愛用する。</p>
+        </div>
+        <img src="images/loom_weaving.jpg" alt="織り機" class="detail-img">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">メイン武装：五銘糸</h2>
+      <div class="thread-grid">
+        <div class="thread-card featured">
+          <h3>第一銘糸『虚空絶糸《ヴォイド》』</h3>
+          <p>最高純度ミスリル製。細さを極限までゼロに近づけた肉眼では完全不可視の極細単繊維。触れた物質を抵抗ゼロで音もなく断ち切り、魔力の流れや魔法術式そのものを物理的に切り裂く。扱いを誤れば術者自身を切り刻む狂気の代物で、マキナですら「金庫に封印すべき」と唸る。応用：虚空の織網、術式裁断。</p>
+          <img src="images/void_threads.jpg" alt="ヴォイド" style="width:100%;border-radius:8px;margin-top:12px;">
+        </div>
+        <div class="thread-card">
+          <h3>第二銘糸『天網粘糸《アラクネ》』</h3>
+          <p>ダンジョン産蜘蛛型魔物の糸をマキナが極限精錬。顕微鏡レベルの微細な粘着毛がびっしり。魔力量で「ツルツル」と「絶対粘着」を瞬時に切り替え、驚異的な伸縮性。立体機動や広範囲粘着網の主力。リゼッタとマキナの縁の原点となった一本。</p>
+          <img src="images/arachne_web.jpg" alt="アラクネ" style="width:100%;border-radius:8px;margin-top:12px;">
+        </div>
+        <div class="thread-card">
+          <h3>第三銘糸『星彩紡糸《アストラ》』</h3>
+          <p>精霊銀製の精密プリズム断面結晶組紐。氷属性に極めて強い共鳴性を持ち、魔力ロスゼロ・出力倍増。最大の特異能力は属性変換。氷から炎・雷・風・光へとシームレスに変換。リゼッタが最も好んで振るう美意識の極致。</p>
+          <img src="images/astra_prism.jpg" alt="アストラ" style="width:100%;border-radius:8px;margin-top:12px;">
+        </div>
+        <div class="thread-card">
+          <h3>第四銘糸『紅薔薇棘《ローズ》』</h3>
+          <p>魔薔薇の繊維と緋緋色金のハイブリッド。深紅に艶めく逆棘の蔓。棘が鋼鉄の甲冑すら貫通して食い込み、魔力を吸い上げたり直接術式を注入可能。長期戦での継戦能力を支える。応用：深紅の荊棘。</p>
+          <img src="images/rose_thorns.jpg" alt="ローズ" style="width:100%;border-radius:8px;margin-top:12px;">
+        </div>
+        <div class="thread-card">
+          <h3>第五銘糸『金剛聖帯《イージス》』</h3>
+          <p>オリハルコン製の平打ちリボン。見た目とは裏腹に超重量級だが、リゼッタは精密な魔力操作で羽毛のように優雅に舞わせる。表面積が広いため超大規模魔術式を直接織り込める。白亜のレース防壁で大魔法を受け止め、攻撃時は戦艦砲撃級の質量打撃を叩き込む。</p>
+          <img src="images/aegis_ribbon.jpg" alt="イージス" style="width:100%;border-radius:8px;margin-top:12px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">サブ糸（試作品・特化枠）</h2>
+      <p style="text-align:center;color:var(--muted);margin-bottom:32px;">マキナが五銘糸を目指す過程で生まれた「失敗作」を、リゼッタの美意識と発想力が見出し一軍に昇華させたものたち。</p>
+      <div class="thread-grid">
+        <div class="thread-card">
+          <h3>極光幻糸《オーロラ》</h3>
+          <p>魔力浸透率としなやかさだけを極限まで高めた試作品。魔力を通すとオーロラのように幻想的に発光。照明、広域フラッシュ、美しい幾何学模様の演出に愛用。「戦場の芸術家」の象徴となる。</p>
+        </div>
+        <div class="thread-card">
+          <h3>共鳴響糸《エコー》</h3>
+          <p>極細の弦のような金属糸。空気の振動、足音、魔力の揺らぎを一切減衰させずに伝える超高感度。広域索敵レーダーや秘匿通信として戦場で軍師顔負けの情報戦を展開。</p>
+        </div>
+        <div class="thread-card">
+          <h3>幻蜃気楼《ミラージュ》</h3>
+          <p>光を繊細に屈折・拡散させる半透明糸。網状に展開することで光学迷彩・幻影の幕を織り上げる。スラム育ちの隠密癖と相性抜群の潜入・残像戦術。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">ボロ麻紐の原点</h2>
+      <div class="detail-grid reverse">
+        <div class="detail-text">
+          <h3>身代わり腕輪とお守り</h3>
+          <p>王都を旅立つ際、スラムの子どもたちを守るため愛用のボロ麻紐を切り分けて加工。見た目は薄汚れたミサンガだが、極小の繊維の中に規格外技術が超高密度で編み込まれている。</p>
+          <ul>
+            <li>無条件の絶対身代わり（1回分の完全防御＆ダメージ肩代わり）</li>
+            <li>超省エネ・条件式トリガー（致死級の脅威を検知した瞬間のみ起動、数年単位で魔力温存）</li>
+            <li>長距離同調アラート（発動直後にリゼッタの手元へ警報）</li>
+          </ul>
+          <p>王宮魔術師や高位鑑定士が見れば「古代の遺物か！？」と腰を抜かす国宝級オーパーツ。リゼッタ自身も残りの麻紐を『お守り』として所持し、紛失防止と多重絶対防壁を付与。元は同じ一本のため完璧にリンクする。</p>
+        </div>
+        <img src="images/site_background.jpg" alt="糸の風景" class="detail-img">
+      </div>
+    </div>
+  </section>
+
+  <footer><p><a href="index.html">← 物語へ戻る</a>　|　AWN-0003-A　糸紡ぎのリゼッタ</p></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
