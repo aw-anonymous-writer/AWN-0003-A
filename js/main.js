@@ -1,27 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Elegant floating thread particles
+  const isMobile = window.innerWidth <= 768 || /Mobi|Android/i.test(navigator.userAgent);
+
+  // Elegant floating thread particles — reduced on mobile
   const container = document.getElementById('threads');
-  if (container) {
-    for (let i = 0; i < 100; i++) {
+  if (container && !isMobile) {
+    const count = isMobile ? 20 : 60;
+    for (let i = 0; i < count; i++) {
       const t = document.createElement('span');
-      const size = Math.random() * 1.2 + 0.3;
-      const delay = Math.random() * 30;
-      const duration = Math.random() * 25 + 18;
+      const size = Math.random() * 1.0 + 0.3;
+      const delay = Math.random() * 20;
+      const duration = Math.random() * 20 + 15;
       const colors = ['#f0e0b8', '#8ec5ff', '#c9b8ff', '#ff7a9a', '#b8f0ff'];
       const color = colors[Math.floor(Math.random() * colors.length)];
       t.style.cssText = `
         position: absolute;
         width: ${size}px;
-        height: ${Math.random() * 60 + 30}px;
+        height: ${Math.random() * 40 + 20}px;
         background: linear-gradient(to bottom, transparent, ${color}, transparent);
-        opacity: ${Math.random() * 0.25 + 0.04};
+        opacity: ${Math.random() * 0.2 + 0.03};
         left: ${Math.random() * 100}%;
         top: ${Math.random() * 100}%;
         animation: threadDrift ${duration}s linear infinite;
         animation-delay: -${delay}s;
         pointer-events: none;
         border-radius: 1px;
-        filter: blur(0.4px);
       `;
       container.appendChild(t);
     }
@@ -31,16 +33,16 @@ document.addEventListener('DOMContentLoaded', () => {
   style.textContent = `
     @keyframes threadDrift {
       0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.35; }
-      88% { opacity: 0.35; }
-      100% { transform: translateY(-120vh) translateX(${Math.random() > 0.5 ? 50 : -50}px) rotate(20deg); opacity: 0; }
+      15% { opacity: 0.3; }
+      85% { opacity: 0.3; }
+      100% { transform: translateY(-110vh) translateX(${Math.random() > 0.5 ? 30 : -30}px) rotate(15deg); opacity: 0; }
     }
   `;
   document.head.appendChild(style);
 
-  // Refined weaving canvas
+  // Weaving canvas — skip entirely on mobile for performance
   const canvas = document.getElementById('weave-canvas');
-  if (canvas) {
+  if (canvas && !isMobile) {
     const ctx = canvas.getContext('2d');
     let w, h, threads = [];
     function resize() {
@@ -50,14 +52,15 @@ document.addEventListener('DOMContentLoaded', () => {
     resize();
     window.addEventListener('resize', resize);
 
-    for (let i = 0; i < 22; i++) {
+    const count = isMobile ? 6 : 14;
+    for (let i = 0; i < count; i++) {
       threads.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        len: 100 + Math.random() * 160,
+        len: 80 + Math.random() * 100,
         angle: Math.random() * Math.PI * 2,
-        speed: (Math.random() - 0.5) * 0.35,
-        alpha: 0.03 + Math.random() * 0.06,
+        speed: (Math.random() - 0.5) * 0.25,
+        alpha: 0.025 + Math.random() * 0.04,
         color: Math.random() > 0.5 ? '#f0e0b8' : '#8ec5ff'
       });
     }
@@ -67,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
       threads.forEach(t => {
         t.x += Math.cos(t.angle) * t.speed;
         t.y += Math.sin(t.angle) * t.speed;
-        if (t.x < -150 || t.x > w + 150 || t.y < -150 || t.y > h + 150) {
+        if (t.x < -100 || t.x > w + 100 || t.y < -100 || t.y > h + 100) {
           t.x = Math.random() * w;
           t.y = Math.random() * h;
         }
@@ -76,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.lineTo(t.x + Math.cos(t.angle) * t.len, t.y + Math.sin(t.angle) * t.len);
         ctx.strokeStyle = t.color;
         ctx.globalAlpha = t.alpha;
-        ctx.lineWidth = 0.6;
+        ctx.lineWidth = 0.5;
         ctx.stroke();
       });
       requestAnimationFrame(draw);
@@ -88,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.nav');
   if (nav) {
     window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
+      nav.classList.toggle('scrolled', window.scrollY > 30);
     });
   }
 
@@ -100,29 +103,31 @@ document.addEventListener('DOMContentLoaded', () => {
         entry.target.classList.add('visible');
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   reveals.forEach(el => {
     el.classList.add('reveal');
     observer.observe(el);
   });
 
-  // Hover lace spark
-  document.querySelectorAll('.page-card, .thread-card, .char-card, .card, .info-card').forEach(card => {
-    card.addEventListener('mouseenter', () => {
-      for (let i = 0; i < 5; i++) {
-        const s = document.createElement('span');
-        s.style.cssText = `
-          position: absolute; width: 1px; height: 22px;
-          background: linear-gradient(to bottom, transparent, #f0e0b8, transparent);
-          opacity: 0.7; left: ${Math.random() * 100}%; top: ${Math.random() * 100}%;
-          animation: laceSpark 0.7s ease forwards; pointer-events: none;
-        `;
-        card.appendChild(s);
-        setTimeout(() => s.remove(), 700);
-      }
+  // Hover lace spark — desktop only
+  if (!isMobile) {
+    document.querySelectorAll('.page-card, .thread-card, .char-card, .card, .info-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        for (let i = 0; i < 3; i++) {
+          const s = document.createElement('span');
+          s.style.cssText = `
+            position: absolute; width: 1px; height: 18px;
+            background: linear-gradient(to bottom, transparent, #f0e0b8, transparent);
+            opacity: 0.6; left: ${Math.random() * 100}%; top: ${Math.random() * 100}%;
+            animation: laceSpark 0.6s ease forwards; pointer-events: none;
+          `;
+          card.appendChild(s);
+          setTimeout(() => s.remove(), 600);
+        }
+      });
     });
-  });
-  const sparkStyle = document.createElement('style');
-  sparkStyle.textContent = `@keyframes laceSpark { to { transform: translateY(-28px) scaleY(0.2); opacity: 0; } }`;
-  document.head.appendChild(sparkStyle);
+    const sparkStyle = document.createElement('style');
+    sparkStyle.textContent = `@keyframes laceSpark { to { transform: translateY(-22px) scaleY(0.2); opacity: 0; } }`;
+    document.head.appendChild(sparkStyle);
+  }
 });
