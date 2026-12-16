@@ -1,10 +1,33 @@
 document.addEventListener('DOMContentLoaded', () => {
   const isMobile = window.innerWidth <= 768 || /Mobi|Android/i.test(navigator.userAgent);
 
+  // Hamburger menu
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      }
+    });
+  }
+
   // Elegant floating thread particles — reduced on mobile
   const container = document.getElementById('threads');
   if (container && !isMobile) {
-    const count = isMobile ? 20 : 60;
+    const count = 50;
     for (let i = 0; i < count; i++) {
       const t = document.createElement('span');
       const size = Math.random() * 1.0 + 0.3;
@@ -40,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
   `;
   document.head.appendChild(style);
 
-  // Weaving canvas — skip entirely on mobile for performance
+  // Weaving canvas — skip on mobile
   const canvas = document.getElementById('weave-canvas');
   if (canvas && !isMobile) {
     const ctx = canvas.getContext('2d');
@@ -52,8 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resize();
     window.addEventListener('resize', resize);
 
-    const count = isMobile ? 6 : 14;
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < 12; i++) {
       threads.push({
         x: Math.random() * w,
         y: Math.random() * h,
